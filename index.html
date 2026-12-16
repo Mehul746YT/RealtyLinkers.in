@@ -1,15 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-99HLC0L7PB"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-99HLC0L7PB');
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Realty Linkers | Franchise Tie Ups</title>
@@ -31,15 +22,28 @@ html, body { overflow-x: hidden; width: 100%; }
 
 body { font-family:'Montserrat',sans-serif; background:var(--cream); color:#222; }
 
+/* ── SCROLL PROGRESS BAR ── */
+.scroll-progress{
+  position:fixed; top:0; left:0; height:3px; width:0%;
+  background:linear-gradient(90deg,#d71920,#ffb300);
+  z-index:200; transition:width .08s linear;
+}
+
 /* ── HEADER ── */
 header{
   height:80px; display:flex; align-items:center; justify-content:space-between;
-  padding:0 6%; background:white;
-  box-shadow:0 2px 20px rgba(0,0,0,.08);
+  padding:0 6%; background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 2px 20px rgba(0,0,0,.06);
   position:sticky; top:0; z-index:100;
+  transition:background .3s, box-shadow .3s;
+}
+header.scrolled{
+  background:rgba(255,255,255,.9);
+  box-shadow:0 8px 30px rgba(0,0,0,.12);
 }
 .logo { display:flex; align-items:center; gap:10px; }
-.logo-img { height:80px; width:auto; display:block; }
+.logo-img { height:62px; width:auto; display:block; }
 
 nav { display:flex; align-items:center; gap:8px; }
 nav a { text-decoration:none; color:#444; padding:9px 18px; border-radius:25px; font-weight:600; font-size:13px; transition:.2s; }
@@ -68,15 +72,57 @@ nav a:hover { background:#d71920; color:white; }
 /* ── HERO ── */
 .hero{
   min-height:680px;
-  /* FIX: contain the background so it doesn't bleed */
-  background:linear-gradient(100deg,rgba(0,0,0,.82) 50%,rgba(0,0,0,.4)),
-    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600") center/cover;
   display:flex; align-items:center; padding:6% 6%;
   position:relative; overflow:hidden; width:100%;
+  background:#090909;
 }
-.hero::after{
-  content:''; position:absolute; right:0; top:0; width:45%; height:100%;
-  background:linear-gradient(135deg,transparent,rgba(215,25,32,.15)); pointer-events:none;
+.hero-bg{
+  position:absolute; inset:0; z-index:0;
+  background:linear-gradient(105deg,rgba(8,8,8,.92) 38%,rgba(16,4,4,.62) 72%,rgba(8,8,8,.82)),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600") center/cover;
+  animation:heroZoom 22s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes heroZoom{
+  0%{ transform:scale(1) translate3d(0,0,0); }
+  100%{ transform:scale(1.08) translate3d(-1.5%,-1%,0); }
+}
+.hero-grid-overlay{
+  position:absolute; inset:-40px; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size:48px 48px;
+  animation:gridDrift 20s linear infinite;
+}
+.hero-canvas{
+  position:absolute; inset:0; width:100%; height:100%;
+  z-index:1; pointer-events:none; opacity:.85;
+}
+@keyframes gridDrift{
+  0%{ transform:translate3d(0,0,0); }
+  100%{ transform:translate3d(48px,48px,0); }
+}
+.hero-orb{
+  position:absolute; border-radius:50%; filter:blur(70px); pointer-events:none; z-index:1;
+}
+.hero-orb.red{
+  width:420px; height:420px; right:-80px; top:-60px;
+  background:rgba(215,25,32,.34);
+  animation:floatOrb 9s ease-in-out infinite alternate;
+}
+.hero-orb.gold{
+  width:300px; height:300px; left:36%; bottom:-110px;
+  background:rgba(255,179,0,.18);
+  animation:floatOrb 12s ease-in-out infinite alternate-reverse;
+}
+@keyframes floatOrb{
+  0%{ transform:translate3d(0,0,0) scale(1); }
+  100%{ transform:translate3d(-28px,24px,0) scale(1.12); }
+}
+.hero-layout{
+  position:relative; z-index:2; width:100%; max-width:1280px; margin:0 auto;
+  display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center;
 }
 .hero-content { max-width:680px; position:relative; z-index:2; width:100%; }
 .hero-eyebrow{
@@ -85,25 +131,176 @@ nav a:hover { background:#d71920; color:white; }
   color:#ffb300; padding:7px 18px; border-radius:50px;
   font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:24px;
 }
-.hero-eyebrow span { width:6px; height:6px; background:#ffb300; border-radius:50%; display:inline-block; }
+.hero-eyebrow span {
+  width:7px; height:7px; background:#ffb300; border-radius:50%; display:inline-block;
+  box-shadow:0 0 0 0 rgba(255,179,0,.7);
+  animation:pulseDot 2s infinite;
+}
+@keyframes pulseDot{
+  0%{ box-shadow:0 0 0 0 rgba(255,179,0,.7); }
+  70%{ box-shadow:0 0 0 10px rgba(255,179,0,0); }
+  100%{ box-shadow:0 0 0 0 rgba(255,179,0,0); }
+}
 .hero h1{
   font-family:'Playfair Display',serif;
   font-size:62px; font-weight:900; line-height:1.05; color:white; margin-bottom:8px;
 }
 .hero h1 em { color:#ffb300; font-style:normal; }
-.hero-sub { font-size:19px; color:rgba(255,255,255,.75); margin:20px 0 36px; line-height:1.65; max-width:520px; }
+.hero-sub { font-size:19px; color:rgba(255,255,255,.78); margin:20px 0 36px; line-height:1.65; max-width:520px; }
 .hero-actions { display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
 .btn-primary{
   background:#d71920; color:white; padding:16px 34px; border-radius:50px;
-  text-decoration:none; font-weight:800; font-size:15px;
+  text-decoration:none; font-weight:800; font-size:15px; position:relative; overflow:hidden;
   box-shadow:0 8px 25px rgba(215,25,32,.5); transition:.25s; display:inline-block;
 }
+.btn-primary::after{
+  content:''; position:absolute; top:0; left:-120%; width:60%; height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-20deg); transition:.6s;
+}
+.btn-primary:hover::after { left:140%; }
 .btn-primary:hover { transform:translateY(-2px); box-shadow:0 14px 35px rgba(215,25,32,.6); }
 .btn-outline{
   color:white; border:2px solid rgba(255,255,255,.4); padding:14px 28px; border-radius:50px;
   text-decoration:none; font-weight:700; font-size:15px; transition:.25s; display:inline-block;
 }
 .btn-outline:hover { border-color:white; background:rgba(255,255,255,.1); }
+
+/* Floating Interactive 3D Hero Showcase */
+.hero-showcase{
+  position:relative; perspective:1100px;
+  display:flex; align-items:center; justify-content:center;
+  padding:16px 0;
+}
+.hero-orbit{
+  position:absolute; width:390px; height:390px; border-radius:50%;
+  border:1px dashed rgba(255,179,0,.28); pointer-events:none;
+  animation:slowSpin 34s linear infinite;
+}
+.hero-orbit::after{
+  content:''; position:absolute; top:-5px; left:50%; transform:translateX(-50%);
+  width:10px; height:10px; border-radius:50%; background:#ffb300;
+  box-shadow:0 0 18px #ffb300;
+}
+.hero-orbit.inner{
+  width:290px; height:290px;
+  border:1px solid rgba(215,25,32,.3);
+  animation:slowSpin 22s linear infinite reverse;
+}
+.hero-orbit.inner::after{
+  background:#ff4b52; box-shadow:0 0 16px #d71920; width:8px; height:8px; top:-4px;
+}
+@keyframes slowSpin{
+  from{ transform:rotate(0deg); }
+  to{ transform:rotate(360deg); }
+}
+
+.hero-hub{
+  position:relative; z-index:2; width:100%; max-width:410px;
+  background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:26px; padding:26px; color:white;
+  box-shadow:0 28px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.22);
+  transform:rotateY(calc(var(--mx,0) * 6deg)) rotateX(calc(var(--my,0) * -6deg));
+  transition:transform .22s ease-out;
+}
+.hub-header{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin-bottom:20px; padding-bottom:14px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.hub-pill{
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:10px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase;
+  color:#ffb300;
+}
+.hub-pill i{
+  width:7px; height:7px; border-radius:50%; background:#25D366; display:block;
+  box-shadow:0 0 0 0 rgba(37,211,102,.7); animation:pulseGreen 2s infinite;
+}
+@keyframes pulseGreen{
+  0%{ box-shadow:0 0 0 0 rgba(37,211,102,.75); }
+  70%{ box-shadow:0 0 0 9px rgba(37,211,102,0); }
+  100%{ box-shadow:0 0 0 0 rgba(37,211,102,0); }
+}
+.hub-year{
+  font-size:11px; font-weight:800; color:rgba(255,255,255,.65);
+  background:rgba(255,255,255,.08); padding:4px 10px; border-radius:20px;
+}
+.hub-stat-row{
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;
+}
+.hub-mini{
+  background:rgba(0,0,0,.32); border:1px solid rgba(255,255,255,.08);
+  border-radius:16px; padding:14px 14px;
+}
+.hub-mini strong{
+  display:block; font-size:26px; font-weight:900; line-height:1.05;
+  background:linear-gradient(135deg,#fff,#ffb300);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.hub-mini span{
+  display:block; font-size:11px; color:rgba(255,255,255,.65); margin-top:4px; font-weight:600;
+}
+.hub-bars{ display:flex; flex-direction:column; gap:12px; }
+.hub-bar-item label{
+  display:flex; justify-content:space-between; font-size:11px; font-weight:700;
+  color:rgba(255,255,255,.82); margin-bottom:6px;
+}
+.hub-bar-item label em{ font-style:normal; color:#ffb300; }
+.hub-bar-track{
+  height:7px; border-radius:10px; background:rgba(255,255,255,.09); overflow:hidden;
+}
+.hub-bar-fill{
+  height:100%; border-radius:10px; width:0;
+  background:linear-gradient(90deg,#d71920,#ff6242,#ffb300);
+  transition:width 1.4s cubic-bezier(.22,1,.36,1);
+}
+.hub-bar-fill.ready{ width:var(--bar-w, 80%); }
+
+.hub-float-chip{
+  position:absolute; z-index:3;
+  background:rgba(16,16,18,.9); backdrop-filter:blur(12px);
+  border:1px solid rgba(255,179,0,.45); color:white;
+  padding:10px 14px; border-radius:14px; font-size:12px; font-weight:700;
+  display:flex; align-items:center; gap:9px;
+  box-shadow:0 14px 35px rgba(0,0,0,.45);
+}
+.hub-float-chip.top{ top:0; right:-6px; animation:floatY 4.8s ease-in-out infinite; }
+.hub-float-chip.bottom{ bottom:-4px; left:-10px; animation:floatY 5.6s ease-in-out infinite -2.1s; }
+.hub-float-chip span.chip-dot{
+  width:26px; height:26px; border-radius:8px;
+  background:linear-gradient(135deg,#d71920,#ff4e50);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.hub-float-chip.bottom span.chip-dot{
+  background:linear-gradient(135deg,#ffb300,#ff8c00); color:#111;
+}
+@keyframes floatY{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-8px); }
+}
+
+.scroll-cue{
+  position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+  z-index:2; display:flex; flex-direction:column; align-items:center; gap:6px;
+  color:rgba(255,255,255,.55); font-size:10px; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase; text-decoration:none;
+}
+.scroll-cue-mouse{
+  width:22px; height:34px; border:2px solid rgba(255,255,255,.4);
+  border-radius:14px; position:relative;
+}
+.scroll-cue-mouse::after{
+  content:''; position:absolute; top:6px; left:50%; transform:translateX(-50%);
+  width:4px; height:7px; background:#ffb300; border-radius:2px;
+  animation:mouseWheel 1.6s ease-in-out infinite;
+}
+@keyframes mouseWheel{
+  0%{ opacity:1; transform:translate(-50%,0); }
+  100%{ opacity:0; transform:translate(-50%,12px); }
+}
 
 /* ── TRUST BAR ── */
 .trust-bar{
@@ -160,38 +357,78 @@ section.white { padding:80px 6%; background:white; }
 /* ── WHY US ── */
 .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
 .why-card{
-  background:white; border-radius:22px; padding:40px 32px;
-  border:1px solid #eee; transition:.3s; position:relative; overflow:hidden;
+  background:white; border-radius:22px; padding:36px 30px;
+  border:1px solid #eee; transition:.35s cubic-bezier(.22,1,.36,1);
+  position:relative; overflow:hidden;
 }
 .why-card::before{
   content:''; position:absolute; top:0; left:0; right:0; height:3px;
-  background:linear-gradient(90deg,#d71920,#ff6b6b);
-  transform:scaleX(0); transform-origin:left; transition:.3s;
+  background:linear-gradient(90deg,#d71920,#ffb300);
+  transform:scaleX(0); transform-origin:left; transition:.35s;
 }
-.why-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,.1); }
+.why-card::after{
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s;
+  background:radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(215,25,32,.07), transparent 70%);
+}
+.why-card:hover { transform:translateY(-7px); box-shadow:0 24px 55px rgba(0,0,0,.11); border-color:rgba(215,25,32,.22); }
 .why-card:hover::before { transform:scaleX(1); }
-.why-icon { font-size:40px; margin-bottom:20px; display:block; }
+.why-card:hover::after { opacity:1; }
+.why-top{ display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:22px; }
+.why-icon-box{
+  width:58px; height:58px; border-radius:16px;
+  background:linear-gradient(135deg,rgba(215,25,32,.11),rgba(255,179,0,.12));
+  border:1px solid rgba(215,25,32,.18);
+  display:flex; align-items:center; justify-content:center;
+  color:#d71920; transition:transform .35s, background .35s, color .35s;
+}
+.why-card:hover .why-icon-box{
+  transform:scale(1.08) rotate(-4deg);
+  background:linear-gradient(135deg,#d71920,#b01016); color:white;
+  box-shadow:0 12px 26px rgba(215,25,32,.3);
+}
+.why-icon-box svg{ width:26px; height:26px; }
+.why-num{
+  font-size:28px; font-weight:900; color:rgba(0,0,0,.06); line-height:1;
+  transition:color .3s;
+}
+.why-card:hover .why-num{ color:rgba(215,25,32,.16); }
 .why-card h3 { font-size:19px; font-weight:800; margin-bottom:12px; }
 .why-card p { color:#666; font-size:14px; line-height:1.7; }
 
 /* ── CATEGORIES ── */
 .cat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-bottom:36px; }
 .cat-card{
-  border-radius:18px; padding:30px 28px; color:white; position:relative; overflow:hidden;
+  border-radius:22px; padding:34px 28px; color:white; position:relative; overflow:hidden;
+  transition:transform .35s, box-shadow .35s;
+  box-shadow:0 14px 34px rgba(0,0,0,.12);
 }
+.cat-card:hover{ transform:translateY(-6px); box-shadow:0 24px 50px rgba(0,0,0,.22); }
+.cat-card::before{
+  content:''; position:absolute; top:0; left:-120%; width:60%; height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
+  transform:skewX(-20deg); transition:.7s; pointer-events:none;
+}
+.cat-card:hover::before{ left:140%; }
 .cat-card::after{
-  content:''; position:absolute; right:-20px; bottom:-20px;
-  width:100px; height:100px; border-radius:50%;
-  background:rgba(255,255,255,.08);
+  content:''; position:absolute; right:-30px; bottom:-30px;
+  width:140px; height:140px; border-radius:50%;
+  border:18px solid rgba(255,255,255,.07);
 }
-.cat-card.food { background:linear-gradient(135deg,#d71920,#8B0000); }
-.cat-card.retail { background:linear-gradient(135deg,#1a1a2e,#16213e); }
-.cat-card.lifestyle { background:linear-gradient(135deg,#2d6a4f,#1b4332); }
-.cat-card h3 { font-size:20px; font-weight:800; margin-bottom:8px; }
-.cat-card p { font-size:13px; opacity:.75; line-height:1.6; }
+.cat-card.food { background:radial-gradient(circle at top right,rgba(255,179,0,.25),transparent 55%), linear-gradient(135deg,#d71920,#7a0006); }
+.cat-card.retail { background:radial-gradient(circle at top right,rgba(215,25,32,.28),transparent 55%), linear-gradient(135deg,#181c32,#0e1222); }
+.cat-card.lifestyle { background:radial-gradient(circle at top right,rgba(255,179,0,.22),transparent 55%), linear-gradient(135deg,#1f5e46,#0f3527); }
+.cat-icon-badge{
+  width:46px; height:46px; border-radius:14px; margin-bottom:18px;
+  background:rgba(255,255,255,.16); backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center;
+}
+.cat-icon-badge svg{ width:22px; height:22px; color:white; }
+.cat-card h3 { font-size:20px; font-weight:800; margin-bottom:8px; position:relative; z-index:1; }
+.cat-card p { font-size:13px; opacity:.82; line-height:1.65; position:relative; z-index:1; }
 .cat-count{
-  display:inline-block; background:rgba(255,255,255,.2);
-  padding:4px 14px; border-radius:20px; font-size:12px; font-weight:700; margin-top:14px;
+  display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.22);
+  padding:5px 14px; border-radius:20px; font-size:12px; font-weight:700; margin-top:16px;
+  position:relative; z-index:1;
 }
 
 /* ── BRAND LOGOS ── */
@@ -199,6 +436,60 @@ section.white { padding:80px 6%; background:white; }
 .brands-section .section-header h2 { color:white; }
 .brands-section .section-header p { color:rgba(255,255,255,.5); }
 .brands-section .eyebrow { color:#ffb300; }
+
+/* ── MOVING BRAND MARQUEE & FILTER ── */
+.brands-marquee-stack{ display:flex; flex-direction:column; gap:14px; margin-bottom:36px; }
+.brands-marquee-wrap{
+  width:100%; overflow:hidden; padding:4px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.brands-marquee-track{
+  display:flex; align-items:center; gap:14px; width:max-content;
+  animation:brandMarquee 36s linear infinite;
+}
+.brands-marquee-track.reverse{
+  animation:brandMarqueeReverse 38s linear infinite;
+}
+.brands-marquee-wrap:hover .brands-marquee-track{
+  animation-play-state:paused;
+}
+.marquee-item{
+  background:white; border-radius:12px; padding:10px 18px;
+  height:60px; min-width:128px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);
+  transition:transform .25s;
+}
+.marquee-item:hover{ transform:scale(1.06); }
+.marquee-item img{ max-width:94px; max-height:36px; object-fit:contain; }
+.marquee-item .brand-fallback{
+  font-size:11px; font-weight:800; color:#333; text-align:center;
+}
+@keyframes brandMarquee{
+  0%{ transform:translate3d(0,0,0); }
+  100%{ transform:translate3d(-50%,0,0); }
+}
+@keyframes brandMarqueeReverse{
+  0%{ transform:translate3d(-50%,0,0); }
+  100%{ transform:translate3d(0,0,0); }
+}
+
+.brand-filter-tabs{
+  display:flex; justify-content:center; gap:10px; margin-bottom:28px; flex-wrap:wrap;
+}
+.filter-pill{
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+  color:rgba(255,255,255,.7); padding:9px 20px; border-radius:50px;
+  font-family:inherit; font-size:12px; font-weight:700; cursor:pointer;
+  transition:background .25s, color .25s, border-color .25s, transform .2s;
+}
+.filter-pill:hover{ color:white; border-color:rgba(255,179,0,.55); transform:translateY(-1px); }
+.filter-pill.active{
+  background:linear-gradient(135deg,#d71920,#ff3e46); color:white;
+  border-color:transparent; box-shadow:0 8px 22px rgba(215,25,32,.4);
+}
+.brand-logo.is-hidden{ display:none; }
 
 .brands-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:16px; }
 .brand-logo{
@@ -229,18 +520,55 @@ section.white { padding:80px 6%; background:white; }
 .process-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
 .process-steps::before{
   content:''; position:absolute; top:38px; left:12.5%; right:12.5%; height:2px;
-  background:linear-gradient(90deg,#d71920,rgba(215,25,32,.2)); z-index:0;
+  background:rgba(215,25,32,.15); z-index:0;
+}
+.process-steps::after{
+  content:''; position:absolute; top:37px; left:12.5%; width:22%; height:4px;
+  border-radius:4px;
+  background:linear-gradient(90deg,transparent,#d71920,#ffb300,transparent);
+  z-index:0; animation:processPulse 3.6s ease-in-out infinite;
+}
+@keyframes processPulse{
+  0%{ left:12.5%; opacity:0; }
+  20%{ opacity:1; }
+  80%{ opacity:1; }
+  100%{ left:65.5%; opacity:0; }
 }
 .step { text-align:center; padding:0 20px; position:relative; z-index:1; }
 .step-num{
-  width:76px; height:76px; border-radius:50%;
+  width:76px; height:76px; border-radius:50%; position:relative;
   background:white; border:3px solid #d71920;
   display:flex; align-items:center; justify-content:center;
   font-size:24px; font-weight:900; color:#d71920;
   margin:0 auto 24px; box-shadow:0 8px 25px rgba(215,25,32,.2);
+  transition:transform .3s, background .3s, color .3s;
+}
+.step-num::after{
+  content:''; position:absolute; inset:-8px; border-radius:50%;
+  border:1px dashed rgba(215,25,32,.25);
+  animation:slowSpin 18s linear infinite;
+}
+.step:hover .step-num{
+  transform:scale(1.08); background:#d71920; color:white;
 }
 .step h3 { font-size:15px; font-weight:800; margin-bottom:8px; }
 .step p { font-size:13px; color:#777; line-height:1.6; }
+
+/* ── SCROLL REVEAL ── */
+.reveal{
+  opacity:0; transform:translateY(28px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+}
+.reveal.in-view{ opacity:1; transform:translateY(0); }
+
+@media (prefers-reduced-motion: reduce){
+  .hero-bg, .hero-grid-overlay, .hero-orb, .hero-orbit, .hub-float-chip,
+  .brands-marquee-track, .scroll-cue-mouse::after, .hero-eyebrow span,
+  .process-steps::after, .step-num::after, .hub-pill i{
+    animation:none!important;
+  }
+  .reveal{ opacity:1; transform:none; transition:none; }
+}
 
 /* ── CONTACT ── */
 .contact-section{
@@ -252,7 +580,14 @@ section.white { padding:80px 6%; background:white; }
 .contact-section .eyebrow { color:#ffb300; }
 .contact-section .rule { background:#ffb300; }
 
-.contact-info-only { max-width:600px; margin:0 auto; }
+.contact-info-only {
+  max-width:640px; margin:0 auto;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:26px; padding:42px 38px;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 28px 65px rgba(0,0,0,.45);
+}
 .contact-info-only h3 { font-size:22px; margin-bottom:20px; color:white; }
 .contact-info-only > p {
   color:rgba(255,255,255,.5); font-size:14px; line-height:1.7; margin-bottom:36px;
@@ -282,7 +617,7 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
   display:grid; grid-template-columns:2fr 1fr 1fr; gap:50px;
   padding-bottom:40px; border-bottom:1px solid rgba(255,255,255,.08);
 }
-.footer-logo { height:80px; width:auto; margin-bottom:10px; }
+.footer-logo { height:52px; width:auto; margin-bottom:10px; }
 .footer-brand p { font-size:13px; color:rgba(255,255,255,.4); line-height:1.7; max-width:280px; margin-top:10px; }
 .footer-col h4 { font-size:13px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,.4); margin-bottom:16px; }
 .footer-col a { display:block; color:rgba(255,255,255,.6); text-decoration:none; font-size:13px; margin-bottom:9px; transition:.2s; }
@@ -297,7 +632,12 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
   .hamburger { display:flex; }
   nav { display:none; }
 
-  .hero { min-height:520px; padding:10% 6%; }
+  .hero { min-height:520px; padding:10% 6% 70px; }
+  .hero-layout { grid-template-columns:1fr; gap:36px; }
+  .hero-orbit { width:320px; height:320px; }
+  .hero-orbit.inner { width:240px; height:240px; }
+  .hub-float-chip.top { right:4px; }
+  .hub-float-chip.bottom { left:4px; }
   .hero h1 { font-size:42px; }
   .hero-sub { font-size:16px; }
 
@@ -307,7 +647,7 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
   .why-grid { grid-template-columns:1fr 1fr; gap:20px; }
   .cat-grid { grid-template-columns:1fr; }
   .process-steps { grid-template-columns:1fr 1fr; gap:40px 20px; }
-  .process-steps::before { display:none; }
+  .process-steps::before, .process-steps::after { display:none; }
 
   .brands-grid { grid-template-columns:repeat(4,1fr); gap:12px; }
 
@@ -321,9 +661,17 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
 ───────────────────────────────────────── */
 @media(max-width:600px){
   header { padding:0 4%; height:70px; }
-  .logo-img { height:70px; }
+  .logo-img { height:50px; }
 
-  .hero { min-height:auto; padding:14% 5% 10%; }
+  .hero { min-height:auto; padding:12% 5% 48px; }
+  .hero-showcase { padding:22px 0 26px; }
+  .hero-orbit { width:260px; height:260px; }
+  .hero-orbit.inner { width:190px; height:190px; }
+  .hero-hub { padding:20px 18px; border-radius:20px; }
+  .hub-float-chip { font-size:11px; padding:8px 11px; }
+  .hub-float-chip.top { top:-4px; right:0; }
+  .hub-float-chip.bottom { bottom:-4px; left:0; }
+  .scroll-cue { display:none; }
   .hero h1 { font-size:32px; }
   .hero-sub { font-size:14px; margin:14px 0 24px; }
   .hero-eyebrow { font-size:10px; padding:6px 14px; }
@@ -364,12 +712,13 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
   .step { padding:0; }
 
   .contact-section { padding:60px 5%; }
+  .contact-info-only { padding:28px 20px; border-radius:20px; }
   .contact-info-only h3 { font-size:18px; }
   .contact-detail .text strong { font-size:14px; }
   .wa-btn { width:100%; justify-content:center; }
 
   .footer-top { grid-template-columns:1fr; gap:28px; }
-  .footer-logo { height:70px; }
+  .footer-logo { height:44px; }
   .footer-bottom { flex-direction:column; gap:8px; text-align:center; font-size:11px; }
 }
 
@@ -387,6 +736,7 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress"></div>
 
 <!-- HEADER -->
 <header>
@@ -414,16 +764,79 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
 </div>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <div class="hero-eyebrow"><span></span> India's Leading Franchise Consultancy</div>
-    <h1>Your Franchise<br><em>Success Starts</em><br>Here</h1>
-    <p class="hero-sub">Realty Linkers connects ambitious entrepreneurs with 400+ premium franchise brands across food, retail, and lifestyle. Trusted since 2006.</p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="#contact">Start Your Journey</a>
-      <a class="btn-outline" href="#brands">View Brands</a>
+<section class="hero" id="heroSection">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid-overlay" aria-hidden="true"></div>
+  <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-orb red" aria-hidden="true"></div>
+  <div class="hero-orb gold" aria-hidden="true"></div>
+
+  <div class="hero-layout">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span></span> India's Leading Franchise Consultancy</div>
+      <h1>Your Franchise<br><em>Success Starts</em><br>Here</h1>
+      <p class="hero-sub">Realty Linkers connects ambitious entrepreneurs with 400+ premium franchise brands across food, retail, and lifestyle. Trusted since 2006.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#contact">Start Your Journey</a>
+        <a class="btn-outline" href="#brands">View Brands</a>
+      </div>
+    </div>
+
+    <div class="hero-showcase" id="heroShowcase" aria-label="Franchise Network Overview">
+      <div class="hero-orbit" aria-hidden="true"></div>
+      <div class="hero-orbit inner" aria-hidden="true"></div>
+
+      <div class="hub-float-chip top">
+        <span class="chip-dot">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </span>
+        Fast-Track Approvals
+      </div>
+
+      <div class="hero-hub">
+        <div class="hub-header">
+          <span class="hub-pill"><i></i> Pan North India Network</span>
+          <span class="hub-year">EST. 2006</span>
+        </div>
+        <div class="hub-stat-row">
+          <div class="hub-mini">
+            <strong>400+</strong>
+            <span>Brand Partners</span>
+          </div>
+          <div class="hub-mini">
+            <strong>₹500Cr+</strong>
+            <span>Facilitated</span>
+          </div>
+        </div>
+        <div class="hub-bars">
+          <div class="hub-bar-item">
+            <label><span>Food &amp; Beverage</span><em>150+ Brands</em></label>
+            <div class="hub-bar-track"><div class="hub-bar-fill" style="--bar-w:88%"></div></div>
+          </div>
+          <div class="hub-bar-item">
+            <label><span>Fashion &amp; Retail</span><em>150+ Brands</em></label>
+            <div class="hub-bar-track"><div class="hub-bar-fill" style="--bar-w:84%"></div></div>
+          </div>
+          <div class="hub-bar-item">
+            <label><span>Lifestyle &amp; Services</span><em>100+ Brands</em></label>
+            <div class="hub-bar-track"><div class="hub-bar-fill" style="--bar-w:72%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hub-float-chip bottom">
+        <span class="chip-dot">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </span>
+        Prime Commercial Sites
+      </div>
     </div>
   </div>
+
+  <a href="#brands" class="scroll-cue" aria-label="Scroll down">
+    <span class="scroll-cue-mouse"></span>
+    <span>Explore</span>
+  </a>
 </section>
 
 <!-- TRUST BAR -->
@@ -450,19 +863,19 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
   </div>
   <div class="stats-grid">
     <div class="stat-box">
-      <div class="big">2006</div>
+      <div class="big" data-count-start="1990" data-count-target="2006">2006</div>
       <div class="sub">Founded</div>
     </div>
     <div class="stat-box">
-      <div class="big">400+</div>
+      <div class="big" data-count-target="400" data-count-suffix="+">400+</div>
       <div class="sub">Brand Partners</div>
     </div>
     <div class="stat-box">
-      <div class="big">100%</div>
+      <div class="big" data-count-target="100" data-count-suffix="%">100%</div>
       <div class="sub">Dedicated Support</div>
     </div>
     <div class="stat-box">
-      <div class="big">₹500Cr+</div>
+      <div class="big" data-count-prefix="₹" data-count-target="500" data-count-suffix="Cr+">₹500Cr+</div>
       <div class="sub">Investments Facilitated</div>
     </div>
   </div>
@@ -478,32 +891,62 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
   </div>
   <div class="why-grid">
     <div class="why-card">
-      <span class="why-icon">🤝</span>
+      <div class="why-top">
+        <div class="why-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <span class="why-num">01</span>
+      </div>
       <h3>Expert Franchise Matching</h3>
       <p>We assess your investment capacity, location, and goals to recommend the brands most likely to succeed for you — not just any franchise, the right one.</p>
     </div>
     <div class="why-card">
-      <span class="why-icon">🏢</span>
+      <div class="why-top">
+        <div class="why-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+        </div>
+        <span class="why-num">02</span>
+      </div>
       <h3>Real Estate Advisory</h3>
       <p>Finding the perfect location is half the battle. Our real estate arm identifies high-footfall properties that align with your brand's requirements.</p>
     </div>
     <div class="why-card">
-      <span class="why-icon">📈</span>
+      <div class="why-top">
+        <div class="why-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <span class="why-num">03</span>
+      </div>
       <h3>End-to-End Setup Support</h3>
       <p>From paperwork and negotiations to launch planning — we stay by your side through every step of the franchise setup process.</p>
     </div>
     <div class="why-card">
-      <span class="why-icon">💼</span>
+      <div class="why-top">
+        <div class="why-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <span class="why-num">04</span>
+      </div>
       <h3>20+ Years of Relationships</h3>
       <p>Since 2006, we've built deep connections with brand heads and regional managers — giving you access and timelines others simply can't match.</p>
     </div>
     <div class="why-card">
-      <span class="why-icon">🗺️</span>
+      <div class="why-top">
+        <div class="why-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <span class="why-num">05</span>
+      </div>
       <h3>North India Specialists</h3>
       <p>Deep local knowledge across Punjab, Haryana, HP, J&amp;K, UP and Delhi NCR means we understand your market better than anyone.</p>
     </div>
     <div class="why-card">
-      <span class="why-icon">⚡</span>
+      <div class="why-top">
+        <div class="why-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <span class="why-num">06</span>
+      </div>
       <h3>Fast-Track Tie-Ups</h3>
       <p>Our established brand relationships mean quicker approvals, faster negotiations, and less time between decision and launch.</p>
     </div>
@@ -520,17 +963,26 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
   </div>
   <div class="cat-grid">
     <div class="cat-card food">
-      <h3>🍔 Food &amp; Beverage</h3>
+      <div class="cat-icon-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      </div>
+      <h3>Food &amp; Beverage</h3>
       <p>QSR, casual dining, cafes, cloud kitchens, desserts and more from India's most loved food brands.</p>
       <span class="cat-count">150+ Brands</span>
     </div>
     <div class="cat-card retail">
-      <h3>👔 Fashion &amp; Retail</h3>
+      <div class="cat-icon-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </div>
+      <h3>Fashion &amp; Retail</h3>
       <p>International and Indian fashion labels, footwear, accessories and multi-brand retail formats.</p>
       <span class="cat-count">150+ Brands</span>
     </div>
     <div class="cat-card lifestyle">
-      <h3>💆 Lifestyle &amp; Services</h3>
+      <div class="cat-icon-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <h3>Lifestyle &amp; Services</h3>
       <p>Salons, entertainment, electronics, education and home services — high-demand, recession-proof sectors.</p>
       <span class="cat-count">100+ Brands</span>
     </div>
@@ -546,98 +998,114 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
     <div class="rule" style="background:#ffb300;"></div>
   </div>
 
+  <div class="brands-marquee-stack" aria-label="Scrolling partner brands">
+    <div class="brands-marquee-wrap">
+      <div class="brands-marquee-track" id="brandsMarqueeTop"></div>
+    </div>
+    <div class="brands-marquee-wrap">
+      <div class="brands-marquee-track reverse" id="brandsMarqueeBottom"></div>
+    </div>
+  </div>
+
+  <div class="brand-filter-tabs" id="brandFilterTabs" role="tablist" aria-label="Filter brands by category">
+    <button class="filter-pill active" data-filter="all" type="button">All Brands</button>
+    <button class="filter-pill" data-filter="food" type="button">Food &amp; Beverage</button>
+    <button class="filter-pill" data-filter="fashion" type="button">Fashion &amp; Retail</button>
+    <button class="filter-pill" data-filter="lifestyle" type="button">Lifestyle &amp; Electronics</button>
+  </div>
+
   <div class="brands-grid" id="brandsGrid">
 
     <!-- FOOD & BEVERAGE -->
-    <div class="brand-logo" data-name="KFC">
+    <div class="brand-logo" data-name="KFC" data-cat="food">
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSan_ZhPm5pYobRdYRwnNPQ4_-i9ywO8-HqCQ&s" alt="KFC">
     </div>
-    <div class="brand-logo" data-name="McDonald's">
+    <div class="brand-logo" data-name="McDonald's" data-cat="food">
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0HVullFw4lnANpxjRU3LvwLLrd3Ggvk4A3A&s" alt="McDonald's">
     </div>
-    <div class="brand-logo" data-name="Burger King">
+    <div class="brand-logo" data-name="Burger King" data-cat="food">
       <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Burger_King_2020.svg/960px-Burger_King_2020.svg.png" alt="Burger King">
     </div>
-    <div class="brand-logo" data-name="Domino's Pizza">
+    <div class="brand-logo" data-name="Domino's Pizza" data-cat="food">
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2WBS66OgYihigBkBpR4i0NfOJ7NKQjsJr5A&s" alt="Domino's Pizza">
     </div>
-    <div class="brand-logo" data-name="Subway">
+    <div class="brand-logo" data-name="Subway" data-cat="food">
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRyBl_xm4BX46dl8t9BWV_Twl-vX4ldi3qYyQ&s" alt="Subway">
     </div>
-    <div class="brand-logo" data-name="Starbucks">
+    <div class="brand-logo" data-name="Starbucks" data-cat="food">
       <img src="https://upload.wikimedia.org/wikipedia/sco/thumb/d/d3/Starbucks_Corporation_Logo_2011.svg/1280px-Starbucks_Corporation_Logo_2011.svg.png" alt="Starbucks">
     </div>
-    <div class="brand-logo" data-name="Popeyes">
+    <div class="brand-logo" data-name="Popeyes" data-cat="food">
       <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Popeyes_logo.svg/1280px-Popeyes_logo.svg.png" alt="Popeyes">
     </div>
-    <div class="brand-logo" data-name="Carl's Jr.">
+    <div class="brand-logo" data-name="Carl's Jr." data-cat="food">
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSITaSQjYx3t-GgMZ1tDCf53TH3MH-FV6dusA&s" alt="Carl's Jr.">
     </div>
-    <div class="brand-logo" data-name="Barista">
+    <div class="brand-logo" data-name="Barista" data-cat="food">
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsZfZcPFehn280q4NtL5Gw1-MpBtdTbzwYlQ&s" alt="Barista">
     </div>
-    <div class="brand-logo" data-name="Café Coffee Day">
+    <div class="brand-logo" data-name="Café Coffee Day" data-cat="food">
       <img src="https://upload.wikimedia.org/wikipedia/en/4/48/Caf%C3%A9_Coffee_Day.svg" alt="Café Coffee Day">
     </div>
-    <div class="brand-logo" data-name="Haldiram's">
+    <div class="brand-logo" data-name="Haldiram's" data-cat="food">
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTo0N8-9p4MON9CsEhfZYEJhopfo6bVsw-YDg&s" alt="Haldiram's">
     </div>
-    <div class="brand-logo" data-name="Bikanervala">
+    <div class="brand-logo" data-name="Bikanervala" data-cat="food">
       <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/9e/Bikanervala_logo.svg/1280px-Bikanervala_logo.svg.png" alt="Bikanervala">
     </div>
-    <div class="brand-logo" data-name="The Beer Café">
+    <div class="brand-logo" data-name="The Beer Café" data-cat="food">
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDNcXnPDpzW0w_K96hEJDQHJBwscG6jyHKGw&s" alt="The Beer Café">
     </div>
-    <div class="brand-logo" data-name="Wow Momo">
+    <div class="brand-logo" data-name="Wow Momo" data-cat="food">
       <img src="https://www.wowmomo.com/wp-content/uploads/2022/03/Wow-Momo-Logo-300x158.png" alt="Wow! Momo">
     </div>
 
     <!-- FASHION & RETAIL -->
-    <div class="brand-logo" data-name="Adidas">
+    <div class="brand-logo" data-name="Adidas" data-cat="fashion">
       <img src="https://static.vecteezy.com/system/resources/thumbnails/014/414/689/small/adidas-new-logo-on-transparent-background-free-vector.jpg" alt="Adidas">
     </div>
-    <div class="brand-logo" data-name="Reebok">
+    <div class="brand-logo" data-name="Reebok" data-cat="fashion">
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL0uqbnLKY7Q6m1Zya7dsMbH7rZkTzdSiZ5A&s" alt="Reebok">
     </div>
-    <div class="brand-logo" data-name="Bata">
+    <div class="brand-logo" data-name="Bata" data-cat="fashion">
       <img src="https://logoeps.com/wp-content/uploads/2017/08/bata-logo-1.png" alt="Bata">
     </div>
-    <div class="brand-logo" data-name="Jack & Jones">
+    <div class="brand-logo" data-name="Jack & Jones" data-cat="fashion">
       <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Jack_%26_Jones_logo.svg" alt="Jack & Jones">
     </div>
-    <div class="brand-logo" data-name="Vero Moda">
+    <div class="brand-logo" data-name="Vero Moda" data-cat="fashion">
       <img src="https://couponzania.com/wp-content/uploads/2023/08/Vero-moda-Logo-scaled.webp" alt="Vero Moda">
     </div>
-    <div class="brand-logo" data-name="ONLY">
+    <div class="brand-logo" data-name="ONLY" data-cat="fashion">
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxmd_38y2IKeBesPOG8kYfJlYPAI8ste1MaA&s" alt="ONLY">
     </div>
-    <div class="brand-logo" data-name="Superdry">
+    <div class="brand-logo" data-name="Superdry" data-cat="fashion">
       <img src="https://logolook.net/wp-content/uploads/2023/12/Superdry-Logo.png" alt="Superdry">
     </div>
-    <div class="brand-logo" data-name="US Polo Assn.">
+    <div class="brand-logo" data-name="US Polo Assn." data-cat="fashion">
       <img src="https://d3uxdg7queknzi.cloudfront.net/assets/img/misc-images/DHM_Composite_Color.png" alt="US Polo Assn.">
     </div>
-    <div class="brand-logo" data-name="American Eagle">
+    <div class="brand-logo" data-name="American Eagle" data-cat="fashion">
       <img src="https://1000logos.net/wp-content/uploads/2020/06/American-Eagle-Logo-1985.jpg" alt="American Eagle">
     </div>
-    <div class="brand-logo" data-name="GUESS">
+    <div class="brand-logo" data-name="GUESS" data-cat="fashion">
       <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Guess_logo.svg/3840px-Guess_logo.svg.png" alt="GUESS">
     </div>
-    <div class="brand-logo" data-name="Rare Rabbit">
+    <div class="brand-logo" data-name="Rare Rabbit" data-cat="fashion">
       <img src="https://admin.pacificmalls.in/uploads/shopping/1738757024_bbee667af658a3a0bd0f357667c2bf58a0874bd9-1943x1329.jpg" alt="Rare Rabbit">
     </div>
 
     <!-- LIFESTYLE & ELECTRONICS -->
-    <div class="brand-logo" data-name="Croma">
+    <div class="brand-logo" data-name="Croma" data-cat="lifestyle">
       <img src="https://vectorseek.com/wp-content/uploads/2025/03/Croma-Logo-PNG-SVG-Vector.png" alt="Croma">
     </div>
-    <div class="brand-logo" data-name="Zudio">
+    <div class="brand-logo" data-name="Zudio" data-cat="lifestyle">
       <img src="https://cdn.cookielaw.org/logos/396992c7-1022-4c36-82e8-f180e6324448/01946822-220c-788e-9a15-66b2d48a2e52/596b0ce1-8b87-4246-8b63-fc4a9e1971d4/Zudio_Logo_Clear_(W)_1_x_(H)_5-09_crop.png" alt="Zudio">
     </div>
-    <div class="brand-logo" data-name="Mr. DIY">
+    <div class="brand-logo" data-name="Mr. DIY" data-cat="lifestyle">
       <img src="https://companieslogo.com/img/orig/5296.KL_BIG-bd1dbca3.png?t=1720244490" alt="Mr. DIY">
     </div>
-    <div class="brand-logo" data-name="Connplex Cinemas">
+    <div class="brand-logo" data-name="Connplex Cinemas" data-cat="lifestyle">
       <img src="https://ticketing.theconnplex.com/assets/logoNew-77XN372e.png" alt="Connplex Cinemas">
     </div>
 
@@ -691,24 +1159,27 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
     <h3>Let's Talk Business</h3>
     <p>Whether you have a brand in mind or need help choosing one, our experts are ready to guide you through every step of the franchise journey.</p>
     <div class="contact-detail">
-      <div class="icon">📞</div>
+      <div class="icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </div>
       <div class="text">
         <strong><a href="tel:+919814500201">+91 98145 00201</a></strong>
         <span>Available Mon – Sat, 10am – 7pm</span>
       </div>
     </div>
     <div class="contact-detail">
-      <div class="icon">✉️</div>
-      <div class="text">
-        <strong><a href="mailto:realtylinkers9@gmail.com">realtylinkers9@gmail.com</a></strong>
-        <span>We respond within 24 hours</span>
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
       </div>
-    </div>
-    <div class="contact-detail">
-      <div class="icon">📍</div>
       <div class="text">
-        <strong>Punjab, India</strong>
-        <span>Serving Pan North India</span>
+        <strong><a href="https://www.instagram.com/realtylinkers.in/" target="_blank" rel="noopener">@realtylinkers.in</a></strong>
+        <span>Follow us on Instagram</span>
       </div>
     </div>
     <!-- WhatsApp CTA -->
@@ -750,6 +1221,137 @@ footer { background:#050505; color:white; padding:50px 6% 30px; }
 </footer>
 
 <script>
+// ── Scroll progress bar & sticky header state ──
+const scrollProgress = document.getElementById('scrollProgress');
+const siteHeader = document.querySelector('header');
+const updateProgress = () => {
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+  scrollProgress.style.width = pct + '%';
+  if (siteHeader) siteHeader.classList.toggle('scrolled', scrollTop > 24);
+};
+window.addEventListener('scroll', updateProgress, { passive: true });
+updateProgress();
+
+// ── Animate Hero Hub bars on load ──
+requestAnimationFrame(() => {
+  setTimeout(() => {
+    document.querySelectorAll('.hub-bar-fill').forEach(bar => bar.classList.add('ready'));
+  }, 160);
+});
+
+// ── Hero mouse parallax (desktop) ──
+const heroSection = document.getElementById('heroSection');
+const heroShowcase = document.getElementById('heroShowcase');
+const pointerState = { x: -999, y: -999 };
+if (heroSection && heroShowcase && window.matchMedia('(hover: hover)').matches) {
+  heroSection.addEventListener('mousemove', (e) => {
+    const rect = heroSection.getBoundingClientRect();
+    pointerState.x = e.clientX - rect.left;
+    pointerState.y = e.clientY - rect.top;
+    const mx = ((pointerState.x) / rect.width - 0.5) * 2;
+    const my = ((pointerState.y) / rect.height - 0.5) * 2;
+    heroShowcase.style.setProperty('--mx', mx.toFixed(3));
+    heroShowcase.style.setProperty('--my', my.toFixed(3));
+  });
+  heroSection.addEventListener('mouseleave', () => {
+    pointerState.x = -999;
+    pointerState.y = -999;
+    heroShowcase.style.setProperty('--mx', '0');
+    heroShowcase.style.setProperty('--my', '0');
+  });
+}
+
+// ── Hero animated constellation network canvas ──
+const heroCanvas = document.getElementById('heroCanvas');
+if (heroCanvas && heroSection && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const ctx = heroCanvas.getContext('2d');
+  let nodes = [];
+  let cw = 0, ch = 0;
+
+  const resizeCanvas = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = heroSection.clientWidth;
+    ch = heroSection.clientHeight;
+    heroCanvas.width = cw * dpr;
+    heroCanvas.height = ch * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = cw < 640 ? 22 : 42;
+    nodes = Array.from({ length: count }, (_, i) => ({
+      x: Math.random() * cw,
+      y: Math.random() * ch,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: 1.4 + (i % 3) * 0.7,
+      gold: i % 4 === 0
+    }));
+  };
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  const drawNetwork = () => {
+    ctx.clearRect(0, 0, cw, ch);
+    const maxDist = cw < 640 ? 115 : 145;
+
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      n.x += n.vx;
+      n.y += n.vy;
+      if (n.x < 0 || n.x > cw) n.vx *= -1;
+      if (n.y < 0 || n.y > ch) n.vy *= -1;
+
+      // Subtle attraction toward cursor
+      if (pointerState.x > 0) {
+        const dx = pointerState.x - n.x;
+        const dy = pointerState.y - n.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 180 && dist > 1) {
+          n.x += dx * 0.004;
+          n.y += dy * 0.004;
+        }
+      }
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const m = nodes[j];
+        const dist = Math.hypot(n.x - m.x, n.y - m.y);
+        if (dist < maxDist) {
+          const alpha = (1 - dist / maxDist) * 0.28;
+          ctx.strokeStyle = (n.gold || m.gold)
+            ? `rgba(255,179,0,${alpha})`
+            : `rgba(215,25,32,${alpha})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(m.x, m.y);
+          ctx.stroke();
+        }
+      }
+
+      ctx.fillStyle = n.gold ? 'rgba(255,179,0,0.65)' : 'rgba(255,80,86,0.6)';
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    requestAnimationFrame(drawNetwork);
+  };
+  requestAnimationFrame(drawNetwork);
+}
+
+// ── Cursor radial spotlight on Why Cards ──
+if (window.matchMedia('(hover: hover)').matches) {
+  document.querySelectorAll('.why-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--spot-y', (e.clientY - r.top) + 'px');
+    });
+  });
+}
+
 // ── Hamburger menu ──
 const hamburger = document.getElementById('hamburger');
 const mobileNav = document.getElementById('mobileNav');
@@ -764,29 +1366,132 @@ function closeMenu() {
   mobileNav.classList.remove('open');
 }
 
-// Close menu when clicking outside
 document.addEventListener('click', (e) => {
   if (!hamburger.contains(e.target) && !mobileNav.contains(e.target)) {
     closeMenu();
   }
 });
 
-// ── Brand logo fallback ──
-document.querySelectorAll('.brand-logo img').forEach(img => {
-  const showFallback = (el) => {
-    const name = el.closest('.brand-logo').dataset.name || el.alt;
-    el.style.display = 'none';
-    const fb = document.createElement('span');
-    fb.className = 'brand-fallback';
-    fb.textContent = name;
-    el.parentNode.appendChild(fb);
+// ── Brand logo fallback & Moving Marquee ──
+function attachLogoFallbacks(root) {
+  root.querySelectorAll('img').forEach(img => {
+    const showFallback = (el) => {
+      if (el.dataset.fallbackApplied) return;
+      el.dataset.fallbackApplied = '1';
+      const holder = el.closest('[data-name]');
+      const name = (holder && holder.dataset.name) || el.alt || 'Brand';
+      el.style.display = 'none';
+      const fb = document.createElement('span');
+      fb.className = 'brand-fallback';
+      fb.textContent = name;
+      el.parentNode.appendChild(fb);
+    };
+    if (!img.getAttribute('src')) {
+      showFallback(img);
+    } else if (img.complete && img.naturalWidth === 0) {
+      showFallback(img);
+    } else {
+      img.addEventListener('error', () => showFallback(img));
+    }
+  });
+}
+
+const brandsGrid = document.getElementById('brandsGrid');
+const brandsMarqueeTop = document.getElementById('brandsMarqueeTop');
+const brandsMarqueeBottom = document.getElementById('brandsMarqueeBottom');
+if (brandsGrid && brandsMarqueeTop && brandsMarqueeBottom) {
+  const logoNodes = Array.from(brandsGrid.querySelectorAll('.brand-logo'));
+  const half = Math.ceil(logoNodes.length / 2);
+  const populateTrack = (track, sourceNodes) => {
+    const buildSet = () => sourceNodes.map(node => {
+      const item = document.createElement('div');
+      item.className = 'marquee-item';
+      item.dataset.name = node.dataset.name || '';
+      const img = node.querySelector('img');
+      if (img) {
+        const cloneImg = document.createElement('img');
+        cloneImg.src = img.getAttribute('src') || '';
+        cloneImg.alt = img.alt || node.dataset.name || '';
+        cloneImg.loading = 'lazy';
+        item.appendChild(cloneImg);
+      }
+      return item;
+    });
+    [...buildSet(), ...buildSet()].forEach(el => track.appendChild(el));
+    attachLogoFallbacks(track);
   };
-  if (!img.getAttribute('src')) {
-    showFallback(img);
-  } else {
-    img.addEventListener('error', () => showFallback(img));
+  populateTrack(brandsMarqueeTop, logoNodes.slice(0, half));
+  populateTrack(brandsMarqueeBottom, logoNodes.slice(half));
+}
+attachLogoFallbacks(document);
+
+// ── Brand category filter tabs ──
+const filterTabs = document.getElementById('brandFilterTabs');
+if (filterTabs && brandsGrid) {
+  filterTabs.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-pill');
+    if (!btn) return;
+    filterTabs.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    brandsGrid.querySelectorAll('.brand-logo').forEach(card => {
+      const show = filter === 'all' || card.dataset.cat === filter;
+      card.classList.toggle('is-hidden', !show);
+      if (show) card.classList.add('in-view');
+    });
+  });
+}
+
+// ── Stat number counter animation ──
+function animateCount(el) {
+  if (el.dataset.counted) return;
+  el.dataset.counted = '1';
+  const target = parseInt(el.dataset.countTarget, 10);
+  const start = parseInt(el.dataset.countStart || '0', 10);
+  const prefix = el.dataset.countPrefix || '';
+  const suffix = el.dataset.countSuffix || '';
+  const duration = 1300;
+  const startTime = performance.now();
+
+  const tick = (now) => {
+    const progress = Math.min(1, (now - startTime) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = Math.round(start + (target - start) * eased);
+    el.textContent = prefix + value + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+// ── Scroll reveal animations ──
+const revealTargets = document.querySelectorAll(
+  '.section-header, .why-card, .cat-card, .stat-box, .step, .brand-logo, .brand-text, .contact-info-only'
+);
+revealTargets.forEach((el, idx) => {
+  el.classList.add('reveal');
+  if (el.classList.contains('brand-logo')) {
+    el.style.transitionDelay = ((idx % 6) * 45) + 'ms';
+  } else if (el.classList.contains('why-card') || el.classList.contains('cat-card') || el.classList.contains('step')) {
+    el.style.transitionDelay = ((idx % 3) * 80) + 'ms';
   }
 });
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        const counter = entry.target.querySelector('.big[data-count-target]');
+        if (counter) animateCount(counter);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+}
 
 // ── Smooth scroll ──
 document.querySelectorAll('a[href^="#"]').forEach(a => {
